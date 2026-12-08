@@ -248,17 +248,69 @@
     {"id": "KICKS_EFP_LEARNING",       "path": "Engine",  "fmt": {"bix": 184, "len": 16, "max": 0.5,   "min": -0.5,                   "div": 65535, "add": -0.5, "unit": "percent"        }, "name": "Electric fuel pump learning value"},
     {"id": "KICKS_BUTANE_PERCENTAGE",  "path": "Engine",  "fmt": {"bix": 200, "len": 8,  "max": 99.61,              "mul": 7813,      "div": 20000,              "unit": "percent"        }, "name": "Butane percentage"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1101"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_ECT_1101", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Engine coolant temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1102"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_7E0_1102_RAW", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Engine read 1102, raw"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1106"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_IAT_1106", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Intake air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1117"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_LOAD_1117", "path": "Engine", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Calculated load"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "111A"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_DOWNSTREAM_OXYGEN_SNS_V", "path": "Battery", "fmt": { "len": 8, "max": 2.55, "div": 100, "unit": "volts" }, "name": "Downstream oxygen sensor voltage"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1125"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_LTFT_B1_1125", "path": "Fuel", "fmt": { "len": 8, "max": 155, "min": -100, "add": -100, "unit": "percent" }, "name": "Long term fuel trim, bank 1"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "112A"}, "freq": 1,
   "signals": [
     {"id": "KICKS_MANIFOLD_P_SENS_V", "path": "Battery", "fmt": { "len": 8, "max": 5.1, "div": 50, "unit": "volts" }, "name": "Manifold pressure sensor voltage"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "112D"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_7E0_112D_RAW", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Engine read 112D, raw"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "112E"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_7E0_112E_RAW", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Engine read 112E, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "113C"}, "freq": 1,
   "signals": [
     {"id": "KICKS_IGN_ADVANCE", "path": "Engine", "fmt": { "len": 8, "max": 112, "min": -143, "mul": -1, "add": 112, "unit": "scalar" }, "name": "Ignition advance"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1203"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_MIL_DIST", "path": "Trips", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance traveled with the MIL on"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1206"}, "freq": 1,
   "signals": [
     {"id": "KICKS_INJ_PW", "path": "Engine", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "milliseconds" }, "name": "Injection pulse width"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "120D"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_PEDAL_POTENTIOMETER_TRACK_1_V", "path": "Battery", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "volts" }, "name": "Pedal potentiometer track 1 voltage"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "120E"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_PEDAL_POTENTIOMETER_TRACK_2_V", "path": "Battery", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "volts" }, "name": "Pedal potentiometer track 2 voltage"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "120F"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_VOLTAGE_MEASURED_THROTTLE_TRACK_1", "path": "Battery", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "volts" }, "name": "Voltage measured throttle track 1"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1210"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_VOLTAGE_MEASURED_THROTTLE_TRACK_2", "path": "Battery", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "volts" }, "name": "Voltage measured throttle track 2"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1223"}, "freq": 1,
   "signals": [
@@ -276,10 +328,32 @@
   "signals": [
     {"id": "KICKS_ENG_TGT_TQ", "path": "Engine", "fmt": { "len": 16, "max": 3276, "min": -3276, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Engine target torque"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1302"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_LOAD_SIG",             "path": "Engine", "fmt": {"bix": 2, "len": 1, "max": 1, "unit": "offon" }, "name": "Load signal"},
+    {"id": "KICKS_AIR_CONDITIONING_SIG", "path": "Engine", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "offon" }, "name": "Air conditioning signal"},
+    {"id": "KICKS_POWER_STEERING_SIG",   "path": "Engine", "fmt": {"bix": 4, "len": 1, "max": 1, "unit": "offon" }, "name": "Power steering signal"},
+    {"id": "KICKS_P_N_POSITION_SWITCH",  "path": "Engine", "fmt": {"bix": 5, "len": 1, "max": 1, "unit": "offon" }, "name": "P/N position switch"},
+    {"id": "KICKS_STARTING",             "path": "Engine", "fmt": {"bix": 6, "len": 1, "max": 1, "unit": "offon" }, "name": "Starting"},
+    {"id": "KICKS_MOTORIZED_THROTTLE",   "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Motorized throttle"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "1304"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_COMPUTER_AFTER_IGNITION", "path": "Engine", "fmt": {          "len": 1, "max": 1, "unit": "offon" }, "name": "Computer + after ignition"},
+    {"id": "KICKS_HEATER_FAN_SWITCH",       "path": "Engine", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "offon" }, "name": "Heater fan switch"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1307"}, "freq": 1,
   "signals": [
     {"id": "KICKS_AC_COMP",        "path": "Engine", "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Air conditioning compressor"},
     {"id": "KICKS_IDLE_CTRL_MODE", "path": "Engine", "fmt": {"bix": 6, "len": 1, "max": 1, "unit": "scalar" }, "name": "Idle control mode"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "130A"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_7E0_130A_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Engine read 130A, raw"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "din": "C0", "dout": "81", "dbg": true, "cmd": {"22": "130C"}, "freq": 5,
+  "signals": [
+    {"id": "KICKS_7E0_130C_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Engine read 130C, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "130D"}, "freq": 0.25,
   "signals": [
